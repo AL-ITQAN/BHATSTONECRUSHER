@@ -1,0 +1,169 @@
+/* Base Refinements */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0c0c0c; 
+}
+
+::-webkit-scrollbar-thumb {
+    background: #444; 
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #FF8C00; 
+}
+
+/* Noise Texture Overlay Class */
+.bg-noise {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+    pointer-events: none;
+}
+
+/* Text Reveal Animation Utility */
+.reveal-text {
+    transform: translateY(20px);
+    opacity: 0;
+    transition: all 1s ease-out;
+}
+
+.reveal-text.active {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* Mobile Menu Transition */
+#mobile-menu {
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mobile-link {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.3s ease-out;
+}
+
+#mobile-menu.open .mobile-link {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+#mobile-menu.open .mobile-link:nth-child(1) { transition-delay: 0.1s; }
+#mobile-menu.open .mobile-link:nth-child(2) { transition-delay: 0.2s; }
+#mobile-menu.open .mobile-link:nth-child(3) { transition-delay: 0.3s; }
+#mobile-menu.open .mobile-link:nth-child(4) { transition-delay: 0.4s; }
+
+/* Parallax Hero Image */
+#hero-bg {
+    transition: transform 0.1s linear;
+}
+
+/* Form Focus Effects */
+input:focus, textarea:focus {
+    box-shadow: 0 0 0 1px #FF8C00;
+}
+
+/* Card Hover Glow */
+.group:hover .lucide {
+    filter: drop-shadow(0 0 8px rgba(255,140,0,0.5));
+}
+
+
+
+/* ========== Phone and small screen fixes ========== */
+/* Selectors use IDs or two parts so they beat Tailwind's CDN classes */
+
+/* Google Map: it is fixed at 600px wide in the HTML, which breaks phones */
+#contact iframe {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+}
+
+/* Let grid columns shrink to the screen */
+#contact .grid > * {
+    min-width: 0;
+}
+
+/* Tablets and phones */
+@media (max-width: 767px) {
+    #about, #services, #why-us, #contact {
+        padding-top: 4rem;
+        padding-bottom: 4rem;
+    }
+
+    /* Hero grows with its content instead of being forced to 700px */
+    nav + section {
+        height: auto;
+        min-height: 100vh;
+        min-height: 100svh;
+        padding-bottom: 3rem;
+    }
+
+    #hero-cta a {
+        display: flex;
+        justify-content: center;
+    }
+
+    /* Scroll arrow overlaps the buttons on short screens */
+    nav + section > .animate-bounce {
+        display: none;
+    }
+
+    #about h2, #why-us h2, #contact h2 {
+        font-size: 2rem;
+        line-height: 1.2;
+    }
+
+    #about .grid, #contact .grid {
+        gap: 3rem;
+    }
+
+    #services .group,
+    #why-us .bg-stone-800 {
+        padding: 1.5rem;
+    }
+
+    #contact .bg-stone-900 {
+        padding: 1.25rem;
+    }
+
+    #contact iframe {
+        height: 300px;
+    }
+
+    /* Keep the WhatsApp button off the copyright text */
+    footer.py-12 {
+        padding-bottom: 6rem;
+        text-align: center;
+    }
+}
+
+/* Small phones */
+@media (max-width: 400px) {
+    nav + section h1 {
+        font-size: 2.5rem;
+        line-height: 1.1;
+    }
+
+    #navbar a.text-2xl {
+        font-size: 1.25rem;
+    }
+
+    #about .absolute.w-32 {
+        width: 5rem;
+        height: 5rem;
+    }
+}
